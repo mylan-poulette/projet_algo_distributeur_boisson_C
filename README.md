@@ -2,6 +2,8 @@
 
 Projet algorithmique realise en C par des etudiants de l'ISEN 1.
 
+> Une IA a ete utilisee pour aider a organiser la structure initiale du projet.
+
 ## Membres
 
 | Prenom | Nom | Role | Module |
