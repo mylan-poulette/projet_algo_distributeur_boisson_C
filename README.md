@@ -83,3 +83,9 @@ Les fichiers generes (`*.o`, executable) ne doivent pas etre ajoutes au depot.
 - 21/12 : premiere reunion.
 - 26/12 : deuxieme reunion.
 - 02/01 : troisieme reunion.
+
+## Jalon 1
+
+Le cahier des charges, l'algorithme de vente, l'architecture initiale et les
+decisions restant a valider sont regroupes dans
+[`docs/jalon-1.md`](docs/jalon-1.md).
