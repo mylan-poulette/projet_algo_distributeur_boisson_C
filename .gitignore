@@ -1,0 +1,6 @@
+*.o
+*.d
+distributeur
+distributeur.exe
+.DS_Store
+.vscode/
