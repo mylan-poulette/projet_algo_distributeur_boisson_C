@@ -5,16 +5,16 @@
  
 int main()
 {
-    int choix, arret = 0;
+    int choix, arret;
  
-    while (arret == 0)
+    while (arret =! 0)
     {
         printf("\n***** DISTRIBUTEUR *****\n");
         printf("Pour voir les boissons taper 1\n");
         printf("Pour commander taper 2\n");
         printf("Pour le menu proprietaire taper 3\n");
         printf("Votre choix : ");
-        choix = lireEntier(1, 3);
+        scandf("d",&choix);
  
         switch (choix)
         {
