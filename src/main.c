@@ -1,35 +1,53 @@
-
 #include <stdio.h>
-#include <stdlib.h>
 #include "interface.h"
- 
-int main()
+
+int main(void)
 {
-    int choix, arret;
- 
-    while (arret =! 0)
+    Boisson catalogue[NB_BOISSONS];
+    Caisse caisse;
+    Stats stats;
+    int code, choix, arret = 0;
+
+    initBoissons(catalogue);
+    initStats(&stats);
+    saisirFondCaisse(&caisse);
+    saisirStock(catalogue);
+    code = saisirCode();
+
+    while (arret == 0)
     {
         printf("\n***** DISTRIBUTEUR *****\n");
-        printf("Pour voir les boissons taper 1\n");
-        printf("Pour commander taper 2\n");
-        printf("Pour le menu proprietaire taper 3\n");
+        afficherMenu(catalogue);
+        printf("8 : etat de la caisse\n");
+        printf("9 : menu proprietaire\n");
         printf("Votre choix : ");
-        scandf("%d",&choix);
- 
-        switch (choix)
+        choix = lireEntier(1, 9);
+
+        if (choix <= NB_BOISSONS)
         {
-        case 1:
-            afficherBoissons();
-            break;
-        case 2:
-            commander();
-            break;
-        case 3:
-            arret = menuProprietaire();
-            break;
+            faireVente(catalogue, &caisse, &stats, choix);
+        }
+        else if (choix == 8)
+        {
+            if (verifierCode(code) == 1)
+            {
+                afficherCaisse(&caisse);
+            }
+        }
+        else if (choix == 9)
+        {
+            if (verifierCode(code) == 1)
+            {
+                arret = menuProprietaire(catalogue, &caisse, &stats);
+            }
+        }
+        else
+        {
+            printf("Choix invalide\n");
         }
     }
- 
-    printf("Distributeur arrete\n");
+
+    printf("Machine arretee\n");
     return 0;
 }
+
