@@ -1,9 +1,4 @@
-// MODULE INTERFACE : boucle principale
-// Responsable : (nom)
-
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #include "interface.h"
 
 // laisse le temps de lire avant de revenir au menu
@@ -17,33 +12,6 @@ void attendreEntree(void)
     {
         c = getchar();
     }
-}
-
-// renvoie le numero tape, 9 pour le code secret 000, -1 si c'est faux
-int lireChoix(void)
-{
-    char saisie[20];
-    int c;
-
-    if (scanf("%19s", saisie) != 1)
-    {
-        exit(0);
-    }
-    c = getchar();
-    while (c != '\n' && c != EOF)
-    {
-        c = getchar();
-    }
-
-    if (strcmp(saisie, "000") == 0)
-    {
-        return 9;
-    }
-    if (strlen(saisie) == 1 && saisie[0] >= '1' && saisie[0] <= '9')
-    {
-        return saisie[0] - '0';
-    }
-    return -1;
 }
 
 int main(void)
@@ -65,9 +33,11 @@ int main(void)
         printf("      BOISSONS CHAUDES\n");
         printf("==============================\n");
         afficherMenu(catalogue);
+        printf("8 : etat de la caisse\n");
+        printf("9 : menu proprietaire\n");
         printf("------------------------------\n");
         printf("Votre choix : ");
-        choix = lireChoix();
+        choix = lireEntier(1, 9);
 
         switch (choix)
         {
@@ -112,5 +82,3 @@ int main(void)
     printf("Machine arretee\n");
     return 0;
 }
-
-
