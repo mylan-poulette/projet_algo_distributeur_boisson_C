@@ -14,7 +14,7 @@ int main()
         printf("Pour commander taper 2\n");
         printf("Pour le menu proprietaire taper 3\n");
         printf("Votre choix : ");
-        scandf("d",&choix);
+        scandf("%d",&choix);
  
         switch (choix)
         {
